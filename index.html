@@ -102,6 +102,7 @@ body{background:var(--bg)}
 }
 @media(max-width:699px) and (max-height:700px){.chip{display:none}.pl{padding-top:80px}.pl .hero-sub{display:none}}
 </style>
+<style>.noise{display:none}.chip{animation:none}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav,header{background-color:rgba(10,16,36,.96)}.noise,.grain,body::before,body::after{animation:none!important}</style>
 </head>
 
 <body>
@@ -835,24 +836,21 @@ body{background:var(--bg)}
     </a>
 
   </footer>
-
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="script.js"></script>
-  <script src="scene.js"></script>
 
 <script>
 (function(){
 const track=document.querySelector('.hero-track'),hero=track.querySelector('.hero'),pend=hero.querySelector('.pend'),layers=[...hero.querySelectorAll('.pl')],gl=document.getElementById('gl');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let p=0,last=performance.now();
+let p=0,last=performance.now(),seen='';
 (function frame(){
 const W=hero.clientWidth,H=hero.clientHeight,total=track.offsetHeight-H,y=-track.getBoundingClientRect().top;
 const now=performance.now(),dt=Math.min(64,now-last);last=now;p+=(Math.max(0,Math.min(1,y/total))-p)*(1-Math.exp(-dt/170));
+const key=p.toFixed(4)+'|'+W+'x'+H;if(key===seen){requestAnimationFrame(frame);return}seen=key;
 const A=Math.max(.55,Math.min(1.25,Math.atan(1.25*W/H))),L=Math.min(H*.66,(W/2-(W<900?50:100))/Math.sin(A));
 const n=layers.length-1,k=Math.min(n-1,Math.floor(p*n));
 let t=Math.max(0,Math.min(1,(p*n-k-.06)/.88));t=.5-.5*Math.cos(Math.PI*t);
-const left=k%2===0,a=(left?1:-1)*A*(1-2*t)+Math.sin(now/1100)*.018;
+const left=k%2===0,a=(left?1:-1)*A*(1-2*t);
 pend.style.height=L+'px';pend.querySelector('img').style.rotate=a+'rad';pend.style.transform='translateX(-50%) rotate('+(-a)+'rad)';
 let x0=W/2,x1=W/2+H*Math.tan(a);
 if(W<700){const u=a/A,tilt=.13*(1-Math.min(1,u*u)),px=W/2+u*(W/2-28);x0=px;x1=px+H*Math.tan(tilt);pend.style.left=px+'px';pend.style.height=H*.82+'px';pend.style.transform='translateX(-50%) rotate('+(-tilt)+'rad)';pend.querySelector('img').style.rotate=tilt+'rad'}else pend.style.left='';
