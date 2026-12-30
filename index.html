@@ -103,6 +103,14 @@ body{background:var(--bg)}
 @media(max-width:699px) and (max-height:700px){.chip{display:none}.pl{padding-top:80px}.pl .hero-sub{display:none}}
 </style>
 <style>.noise{display:none}.chip{animation:none}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav,header{background-color:rgba(10,16,36,.96)}.noise,.grain,body::before,body::after{animation:none!important}</style>
+<style>
+@media(max-width:699px){
+.pl{padding:270px 22px 50px}.chip{display:none}
+.bob{bottom:auto;transform:translate(-50%,-50%);width:76px}
+.hero .hero-copy h1{margin:10px 0}.pl .hero-actions{gap:8px 22px}
+}
+@media(max-width:699px) and (max-height:700px){.pl{padding:200px 22px 20px}.pl .hero-sub{display:none}}
+</style>
 </head>
 
 <body>
@@ -853,7 +861,8 @@ let t=Math.max(0,Math.min(1,(p*n-k-.06)/.88));t=.5-.5*Math.cos(Math.PI*t);
 const left=k%2===0,a=(left?1:-1)*A*(1-2*t);
 pend.style.height=L+'px';pend.querySelector('img').style.rotate=a+'rad';pend.style.transform='translateX(-50%) rotate('+(-a)+'rad)';
 let x0=W/2,x1=W/2+H*Math.tan(a);
-if(W<700){const u=a/A,tilt=.13*(1-Math.min(1,u*u)),px=W/2+u*(W/2-28);x0=px;x1=px+H*Math.tan(tilt);pend.style.left=px+'px';pend.style.height=H*.82+'px';pend.style.transform='translateX(-50%) rotate('+(-tilt)+'rad)';pend.querySelector('img').style.rotate=tilt+'rad'}else pend.style.left='';
+const bob=pend.querySelector('.bob');
+if(W<700){const am=Math.atan(W/2/(H*.42)),ang=a/A*am,len=Math.min(H*.3,(W/2-44)/Math.sin(am));x1=W/2+H*Math.tan(ang);pend.style.height=H/Math.cos(ang)+'px';pend.style.transform='translateX(-50%) rotate('+(-ang)+'rad)';bob.style.top=len+'px';pend.querySelector('img').style.rotate=ang+'rad'}else bob.style.top='';
 const far=W*4;
 const R='polygon('+x0+'px 0,'+far+'px 0,'+far+'px '+H+'px,'+x1+'px '+H+'px)';
 const Lf='polygon('+-far+'px 0,'+x0+'px 0,'+x1+'px '+H+'px,'+-far+'px '+H+'px)';
