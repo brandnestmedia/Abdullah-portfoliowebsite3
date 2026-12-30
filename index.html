@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#0a1024">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
 
@@ -26,7 +26,7 @@
   <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("anim");setTimeout(function(){document.documentElement.classList.remove("anim")},4000)}}catch(e){}})();</script>
   <link rel="stylesheet" href="style.css">
 <style>
-.hero-track{height:520vh}
+.hero-track{height:580vh}
 .hero-track .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0;padding:0;overflow:hidden}
 .hero::after,.hero-orb{display:none}
 .pl{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 5vw 60px}
@@ -34,10 +34,45 @@
 .pword{visibility:hidden}
 .pword p{margin:0;font-size:clamp(46px,10vw,160px);line-height:.95;font-weight:700;letter-spacing:-.03em;color:var(--fg)}
 .pend{position:absolute;left:50%;top:0;width:2px;z-index:4;pointer-events:none;transform-origin:50% 0;background:linear-gradient(transparent,var(--accent))}
-.bob{position:absolute;left:50%;bottom:0;width:clamp(110px,14vw,180px);aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;border:2px solid var(--accent);background:#101010;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(216,255,62,.25)}
+.bob{position:absolute;left:50%;bottom:0;width:clamp(110px,14vw,180px);aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;border:2px solid var(--accent);background:#101010;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(255,122,26,.25)}
 .bob img{width:78%}
 @media(prefers-reduced-motion:reduce){.hero-track{height:auto}.hero-track .hero{position:relative;height:100vh}.pend{display:none}}
 </style>
+<style>
+body{background:var(--bg)}
+.pl{background:radial-gradient(ellipse at 50% 55%,rgba(75,107,255,.2),transparent 62%)}
+.hero-grid{opacity:.5}
+.pword p{background:linear-gradient(180deg,#f6f1e7 45%,#ff9a4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{position:absolute;width:clamp(130px,15vw,230px);padding:16px;border:1px solid #2c3a6e;border-radius:18px;background:rgba(18,27,56,.75);text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:bob 7s ease-in-out infinite}
+.chip b{display:block;font-size:13px;font-weight:500;margin-bottom:12px;color:var(--fg)}
+.chip i{display:flex;gap:6px;font-style:normal}.chip u{text-decoration:none}
+.c1{left:5vw;top:17%}.c2{right:6vw;top:13%;animation-delay:-2s}.c3{left:9vw;bottom:11%;animation-delay:-4s}.c4{right:5vw;bottom:15%;animation-delay:-5.5s}
+.bars{height:54px;align-items:flex-end}.bars u{flex:1;background:linear-gradient(#ff7a1a,#4b6bff);border-radius:4px}
+.tl{flex-direction:column}.tl u{height:9px;border-radius:5px;background:#4b6bff;width:75%}.tl u+u{background:#ff7a1a;width:50%;margin-left:30%}.tl u+u+u{background:#f6f1e7;width:60%;margin-left:12%}
+.play{height:70px;border-radius:10px;align-items:center;justify-content:center;background:linear-gradient(135deg,#4b6bff,#1a2550);color:#f6f1e7}
+.sw u{width:34px;height:34px;border-radius:50%;background:#4b6bff}.sw u+u{background:#ff7a1a}.sw u+u+u{background:#f6f1e7}
+.tags{flex-wrap:wrap}.tags u{font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid #3a4a85;color:var(--fg)}
+@keyframes bob{50%{translate:0 -14px}}
+.pl .hero-copy{z-index:2}
+@media(max-width:900px){.chip{width:128px;padding:11px}.c1{left:4vw;top:12%}.c2{right:4vw;top:12%}.c3{left:4vw;bottom:8%}.c4{right:4vw;bottom:8%}.pl .hero-sub{max-width:310px}.play{height:44px}.bars{height:38px}}
+@media(max-height:700px) and (max-width:900px){.chip{display:none}}
+.pricing{position:relative;padding:110px 5vw;text-align:center;background:rgba(10,16,36,.85)}
+.pricing h2{font-size:clamp(34px,5vw,68px);margin:0 0 14px;line-height:1.05}
+.pricing .lead,.pricing .fine{color:var(--muted)}.pricing .fine{font-size:13px;margin-top:28px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;text-align:left}
+.plan{position:relative;display:flex;flex-direction:column;padding:32px 26px;border:1px solid var(--line);border-radius:22px;background:#111a38}
+.plan.hot{background:#f6f1e7;color:#0a1024;border-color:#ff7a1a;box-shadow:0 30px 80px rgba(255,122,26,.25);transform:translateY(-14px)}
+.badge{position:absolute;top:-13px;left:26px;background:#ff7a1a;color:#0a1024;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px}
+.plan h3{margin:0;font-size:22px}.plan .who,.plan .note{font-size:14px;opacity:.75;margin:6px 0}
+.plan .price{font-size:46px;font-weight:700;margin:18px 0 0}.plan .price small{font-size:14px;font-weight:400;opacity:.7}
+.plan ul{list-style:none;padding:20px 0;margin:14px 0 auto;border-top:1px solid rgba(127,140,190,.35);font-size:14px}.plan li{margin:11px 0}.plan li::before{content:"✓ ";color:#ff7a1a;font-weight:700}
+.plan a{display:block;text-align:center;padding:14px;border-radius:40px;border:1px solid #ff7a1a;color:inherit;text-decoration:none;font-weight:600}
+.plan.hot a,.plan a:hover{background:#ff7a1a;color:#0a1024}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.plans{grid-template-columns:1fr}.plan.hot{order:-1;transform:none}}
+@media(prefers-reduced-motion:reduce){.chip{animation:none}}
+</style>
+<style>.c2{top:33%;right:4vw}@media(max-width:900px){.c2{top:12%;right:4vw}.bob{width:92px}}</style>
 </head>
 
 <body>
@@ -64,7 +99,8 @@
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
     </nav>
 
     <a class="nav-cta" href="#contact">
@@ -89,7 +125,7 @@
 
       <div class="hero-grid"></div>
 
-      <div class="pl"><div class="hero-copy">
+      <div class="pl"><div class="chip c1" aria-hidden="true"><b>Campaign growth</b><i class="bars"><u style="height:30%"></u><u style="height:45%"></u><u style="height:40%"></u><u style="height:65%"></u><u style="height:80%"></u><u style="height:100%"></u></i></div><div class="chip c2" aria-hidden="true"><b>Reel 9:16</b><i class="play">▶</i></div><div class="chip c3" aria-hidden="true"><b>Content plan</b><i class="tags"><u>Reels</u><u>Posts</u><u>Ads</u></i></div><div class="chip c4" aria-hidden="true"><b>Brand kit</b><i class="sw"><u></u><u></u><u></u></i></div><div class="hero-copy">
 
         <p class="eyebrow">
           <span class="dot"></span>
@@ -124,10 +160,10 @@
 
       </div>
 
-      <div class="pl pword"><p>Motion<br>Graphics</p></div>
-      <div class="pl pword"><p>AI<br>Commercials</p></div>
-      <div class="pl pword"><p>Video<br>Editing</p></div>
-      <div class="pl pword"><p>Graphic<br>Design</p></div>
+      <div class="pl pword"><div class="chip c1" aria-hidden="true"><b>Keyframes</b><i class="tl"><u></u><u></u><u></u></i></div><div class="chip c2" aria-hidden="true"><b>Logo animation</b><i class="play">▶</i></div><div class="chip c3" aria-hidden="true"><b>Formats</b><i class="tags"><u>9:16</u><u>1:1</u><u>16:9</u></i></div><div class="chip c4" aria-hidden="true"><b>Colour grade</b><i class="sw"><u></u><u></u><u></u></i></div><p>Motion<br>Graphics</p></div>
+      <div class="pl pword"><div class="chip c1" aria-hidden="true"><b>AI storyboard</b><i class="tags"><u>Hook</u><u>Product</u><u>CTA</u></i></div><div class="chip c2" aria-hidden="true"><b>CGI scene</b><i class="play">▶</i></div><div class="chip c3" aria-hidden="true"><b>Ad testing</b><i class="bars"><u style="height:30%"></u><u style="height:45%"></u><u style="height:40%"></u><u style="height:65%"></u><u style="height:80%"></u><u style="height:100%"></u></i></div><div class="chip c4" aria-hidden="true"><b>Voice and sound</b><i class="tl"><u></u><u></u><u></u></i></div><p>AI<br>Commercials</p></div>
+      <div class="pl pword"><div class="chip c1" aria-hidden="true"><b>Edit timeline</b><i class="tl"><u></u><u></u><u></u></i></div><div class="chip c2" aria-hidden="true"><b>Short-form cut</b><i class="play">▶</i></div><div class="chip c3" aria-hidden="true"><b>Platforms</b><i class="tags"><u>Instagram</u><u>TikTok</u><u>YouTube</u></i></div><div class="chip c4" aria-hidden="true"><b>Retention</b><i class="bars"><u style="height:30%"></u><u style="height:45%"></u><u style="height:40%"></u><u style="height:65%"></u><u style="height:80%"></u><u style="height:100%"></u></i></div><p>Video<br>Editing</p></div>
+      <div class="pl pword"><div class="chip c1" aria-hidden="true"><b>Palette</b><i class="sw"><u></u><u></u><u></u></i></div><div class="chip c2" aria-hidden="true"><b>Ad creative</b><i class="play">▶</i></div><div class="chip c3" aria-hidden="true"><b>Deliverables</b><i class="tags"><u>Posts</u><u>Banners</u><u>Identity</u></i></div><div class="chip c4" aria-hidden="true"><b>Layout grid</b><i class="tl"><u></u><u></u><u></u></i></div><p>Graphic<br>Design</p></div>
       <div class="pend" aria-hidden="true"><div class="bob"><img src="logo.png" alt=""></div></div>
 
       <div class="hero-meta">
@@ -690,7 +726,8 @@
 
     <!-- CONTACT -->
 
-    <section id="contact" class="contact">
+    <section id="pricing" class="pricing"><h2>Pick your monthly content plan</h2><p class="lead">One team for your videos and designs. Start small and move up when you need more.</p><div class="plans"><article class="plan "><h3>Starter</h3><p class="who">Stay visible every week</p><p class="price">$199<small>/month</small></p><p class="note">About $25 a reel</p><ul><li>8 edited reels a month</li><li>Captions and licensed-safe music</li><li>1 revision per reel</li></ul><a href="mailto:hello@brandnestcreative.com?subject=Starter%20package">Start with Starter</a></article><article class="plan hot"><span class="badge">Recommended</span><h3>Growth</h3><p class="who">Post consistently and get noticed</p><p class="price">$399<small>/month</small></p><p class="note">Twice the reels of Starter, plus design</p><ul><li>16 edited reels a month</li><li>8 social media designs</li><li>Content calendar</li><li>2 revisions per reel</li></ul><a href="mailto:hello@brandnestcreative.com?subject=Growth%20package">Start with Growth</a></article><article class="plan "><h3>Scale</h3><p class="who">For brands ready to sell</p><p class="price">$699<small>/month</small></p><p class="note">Adds AI commercials and management</p><ul><li>24 reels and 12 designs a month</li><li>2 AI commercials</li><li>Social media management</li><li>Monthly performance report</li></ul><a href="mailto:hello@brandnestcreative.com?subject=Scale%20package">Start with Scale</a></article><article class="plan "><h3>Elite</h3><p class="who">Your full creative team</p><p class="price">$1,199<small>/month</small></p><p class="note">Everything handled for you</p><ul><li>30 reels and 16 designs a month</li><li>4 AI or CGI commercials</li><li>Ad campaign management</li><li>Priority turnaround</li></ul><a href="mailto:hello@brandnestcreative.com?subject=Elite%20package">Start with Elite</a></article></div><p class="fine">Prices are in USD. Ad spend is paid to the ad platform separately.</p></section>
+<section id="contact" class="contact">
 
       <p class="eyebrow">
         HAVE A PROJECT?
@@ -775,15 +812,15 @@
 (function(){
 const track=document.querySelector('.hero-track'),hero=track.querySelector('.hero'),pend=hero.querySelector('.pend'),layers=[...hero.querySelectorAll('.pl')],gl=document.getElementById('gl');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let p=0;
+let p=0,last=performance.now();
 (function frame(){
 const W=hero.clientWidth,H=hero.clientHeight,total=track.offsetHeight-H,y=-track.getBoundingClientRect().top;
-p+=(Math.max(0,Math.min(1,y/total))-p)*.14;
-const A=Math.max(.55,Math.min(1.25,Math.atan(1.25*W/H))),L=Math.min(H*.66,W/2/Math.sin(A));
+const now=performance.now(),dt=Math.min(64,now-last);last=now;p+=(Math.max(0,Math.min(1,y/total))-p)*(1-Math.exp(-dt/170));
+const A=Math.max(.55,Math.min(1.25,Math.atan(1.25*W/H))),L=Math.min(H*.66,(W/2-(W<900?50:100))/Math.sin(A));
 const n=layers.length-1,k=Math.min(n-1,Math.floor(p*n));
-let t=Math.max(0,Math.min(1,(p*n-k-.12)/.76));t=t*t*(3-2*t);
-const left=k%2===0,a=(left?1:-1)*A*(1-2*t);
-pend.style.height=L+'px';pend.style.transform='translateX(-50%) rotate('+(-a)+'rad)';
+let t=Math.max(0,Math.min(1,(p*n-k-.06)/.88));t=.5-.5*Math.cos(Math.PI*t);
+const left=k%2===0,a=(left?1:-1)*A*(1-2*t)+Math.sin(now/1100)*.018;
+pend.style.height=L+'px';pend.querySelector('img').style.rotate=a+'rad';pend.style.transform='translateX(-50%) rotate('+(-a)+'rad)';
 const x0=W/2,x1=W/2+H*Math.tan(a),far=W*4;
 const R='polygon('+x0+'px 0,'+far+'px 0,'+far+'px '+H+'px,'+x1+'px '+H+'px)';
 const Lf='polygon('+-far+'px 0,'+x0+'px 0,'+x1+'px '+H+'px,'+-far+'px '+H+'px)';

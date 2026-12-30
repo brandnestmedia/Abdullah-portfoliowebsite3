@@ -37,7 +37,7 @@
   const smallScreen = innerWidth < 700;
   renderer.setPixelRatio(Math.min(devicePixelRatio, smallScreen ? 1.5 : 2));
 
-  const ACCENT = 0xd8ff3e;
+  const ACCENT = 0xff7a1a;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.z = 9;
